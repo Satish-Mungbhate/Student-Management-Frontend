@@ -32,7 +32,6 @@ function App() {
     if (isEditing) {
       await axios.put(BASE_URL+'/students/'+studentId, newStudent)
       setIsEditing(false)
-      getStudent()
     } else {
       const response = await axios.post(BASE_URL+'/students', newStudent)
       .then((response) => {
@@ -40,12 +39,12 @@ function App() {
         setStudentId('')
         setStudentName('')
         setStudentCourse('')
-        getStudent()
       })
       .catch((error) => {
         console.error('Error adding student:', error)
       })
     }
+    getStudent()
   }
 
   function editData(student) {
